@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kanishka ❤️</title>
+
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  font-size: 32px;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.active {
+  opacity: 1;
+}
+
+.slide1 { background: #ff758c; }
+.slide2 { background: #ff7eb3; }
+.slide3 { background: #ff9a9e; }
+.slide4 { background: #fad0c4; color: #333; }
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+.small {
+  font-size: 16px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slides -->
+<div class="slide slide1 active">
+  <div>
+    Hi Kanishka ❤️<br>
+    <div class="small">(tap anywhere for music 🎵)</div>
+  </div>
+</div>
+
+<div class="slide slide2">
+  <div>
+    I’ve been thinking about everything...
+  </div>
+</div>
+
+<div class="slide slide3">
+  <div>
+    I kept bringing up your past<br>
+    and I know that hurt you 😔
+  </div>
+</div>
+
+<div class="slide slide4">
+  <div>
+    I’m really sorry, Kanishka...<br><br>
+    I truly want to change.<br><br>
+    Can we start fresh again? ❤️<br><br>
+    <button onclick="yesClick()">Yes ❤️</button>
+  </div>
+</div>
+
+<!-- Final Message -->
+<div id="finalMessage" class="slide" style="background:#ff4d6d;">
+  <div>
+    I promise this time will be different ❤️
+  </div>
+</div>
+
+<!-- YouTube Song -->
+<iframe id="music" width="0" height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+// slideshow
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3500);
+
+// yes button
+function yesClick() {
+  document.getElementById("finalMessage").classList.add("active");
+}
+
+// start music on click (required for mobile)
+document.body.addEventListener("click", function () {
+  document.getElementById("music").src =
+    "https://www.youtube.com/embed/8sLS2knUa6Y?autoplay=1&loop=1&playlist=8sLS2knUa6Y";
+}, { once: true });
+</script>
+
+</body>
+</html>
